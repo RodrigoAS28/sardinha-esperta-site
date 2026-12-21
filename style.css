@@ -58,6 +58,12 @@ h2 { font-size: clamp(24px, 3.5vw, 32px); display: flex; align-items: center; ga
 .moves li span { color: var(--muted); font-size: 16px; }
 .moves .box { flex: 0 0 34px; height: 34px; border: 3px solid var(--line); border-radius: 8px; }
 .prose { max-width: 760px; }
+.pack { background: #fff; border-radius: var(--radius); padding: 4px 22px 18px; margin: 22px 0; box-shadow: 0 6px 0 var(--line); }
+.previews { display: flex; gap: 12px; overflow-x: auto; padding: 4px 0; }
+.previews img, .packad img { flex: 0 0 auto; width: 132px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.packad { display: flex; gap: 18px; align-items: center; margin-top: 22px; padding: 16px; background: #fff; border-radius: var(--radius); border: 3px solid var(--yellow); }
+.packad div { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.packad span { color: var(--muted); font-size: 16px; }
 .prose li { margin-bottom: .5em; }
 .print-only { display: none; }
 footer { padding: 24px 16px 40px; text-align: center; color: var(--muted); border-top: 2px solid var(--line); }
@@ -69,6 +75,7 @@ footer .small { font-size: 14px; }
   .player .hint { display: none; }
   .moves li { gap: 10px; padding: 10px 12px; }
   .moves li img { flex-basis: 48px; width: 48px; }
+  .packad img { width: 84px; }
 }
 @media print {
   body { background: #fff; font-size: 14pt; }
@@ -80,5 +87,6 @@ footer .small { font-size: 14px; }
   .word img { width: 120px; height: 120px; }
   .word b { font-size: 30pt; }
   .moves li { border: 2px solid #ddd; break-inside: avoid; }
+  .packad { display: none !important; }
   .moves .box { border-color: #555; }
 }
