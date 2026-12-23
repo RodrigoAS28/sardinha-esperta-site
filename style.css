@@ -108,3 +108,5 @@ footer .small { font-size: 14px; }
   .packad { display: none !important; }
   .moves .box { border-color: #555; }
 }
+
+.app header.top, .app footer { display: none; }
