@@ -4,7 +4,7 @@
   var me = document.currentScript, root = document.documentElement, dict = null, done = [], lang = "pt", title = document.title;
   function get() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
   function put(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
-  if (/SardinhaTV/.test(navigator.userAgent)) root.className = "app";   // the Android TV app opens only the privacy page: no menu, no shop links
+  if (/Sardinha(TV|App)/.test(navigator.userAgent)) root.className = "app";   // the Android app opens only the privacy page: no menu, no shop links
   var u = new URL(location.href), q = u.searchParams.get("lang");
   if (/^(pt|en|es|fr)$/.test(q || "")) put(q);
   if (q !== null) { u.searchParams.delete("lang"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
