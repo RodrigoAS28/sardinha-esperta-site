@@ -7,6 +7,7 @@
   var lg = /[?&]app=lg/.test(location.search);
   if (lg || /Sardinha(TV|App)/.test(navigator.userAgent)) root.className = "app";   // the Android and LG apps open only the privacy page: no menu, no shop links
   if (lg) document.addEventListener("keydown", function (e) { if (e.keyCode === 461) { e.preventDefault(); history.back(); } else if (e.keyCode === 40 || e.keyCode === 38) { e.preventDefault(); window.scrollBy(0, e.keyCode === 40 ? 240 : -240); } });   // LG remote
+  if (lg) document.addEventListener("DOMContentLoaded", function () { [].forEach.call(document.querySelectorAll("a[href]"), function (e) { e.removeAttribute("href"); }); });   // from another site the remote could not come back
   var u = new URL(location.href), q = u.searchParams.get("lang");
   if (/^(pt|en|es|fr)$/.test(q || "")) put(q);
   if (q !== null) { u.searchParams.delete("lang"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
