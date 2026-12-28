@@ -8,6 +8,10 @@
   if (lg || /Sardinha(TV|App)/.test(navigator.userAgent)) root.className = "app";   // the Android and LG apps open only the privacy page: no menu, no shop links
   if (lg) document.addEventListener("keydown", function (e) { if (e.keyCode === 461) { e.preventDefault(); history.back(); } else if (e.keyCode === 40 || e.keyCode === 38) { e.preventDefault(); window.scrollBy(0, e.keyCode === 40 ? 240 : -240); } });   // LG remote
   if (lg) document.addEventListener("DOMContentLoaded", function () { [].forEach.call(document.querySelectorAll("a[href]"), function (e) { e.removeAttribute("href"); }); });   // from another site the remote could not come back
+  if (lg) ["wheel", "mousewheel"].forEach(function (n) {   // the wheel of LG's pointer remote; both names, once each turn
+    window.addEventListener(n, function (e) { var d = e.deltaY || -e.wheelDelta || 0, now = Date.now(); if (e.cancelable) e.preventDefault(); if (!d || now - (window.lgw || 0) < 40) return; window.lgw = now; window.scrollBy(0, d > 0 ? 160 : -160); }, { passive: false });
+  });
+  if (lg) document.addEventListener("DOMContentLoaded", function () { document.body.style.zoom = 1.6; });   // read from the sofa
   var u = new URL(location.href), q = u.searchParams.get("lang");
   if (/^(pt|en|es|fr)$/.test(q || "")) put(q);
   if (q !== null) { u.searchParams.delete("lang"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
